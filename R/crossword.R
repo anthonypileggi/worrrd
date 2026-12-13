@@ -131,6 +131,17 @@ crossword <- function(words,
     ) %>%
     dplyr::left_join(df, by = "word")
 
+  # Assign the same clue number to intersecting across/down words when they 
+  # share the same starting letter.
+  clues <- attr(x, "clues") %>%
+    dplyr::ungroup() %>%
+    dplyr::arrange(.data$i, .data$j) %>%
+    dplyr::group_by(.data$i, .data$j, .data$letters) %>%
+    dplyr::mutate(n = dplyr::cur_group_id()) %>%
+    dplyr::ungroup()
+
+  attr(x, "clues") <- clues
+
   as_crossword(x)
 }
 

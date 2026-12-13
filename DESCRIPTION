@@ -16,7 +16,6 @@ URL: https://www.stochastic-squirrel.com/worrrd/,
 BugReports: https://github.com/anthonypileggi/worrrd/issues
 Encoding: UTF-8
 LazyData: true
-RoxygenNote: 7.1.2
 Imports:
     ggplot2,
     dplyr,
@@ -37,3 +36,4 @@ Suggests:
     knitr,
     rmarkdown
 VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.2
